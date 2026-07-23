@@ -1,0 +1,12 @@
+# never commit secrets — API keys live in Vercel env vars only
+.env
+.env.*
+*.key
+.vercel
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+
+# nothing else belongs here — this repo is index.html + api/ only.
+# strategy docs (CLAUDE.md, BRAND_THESIS, research) stay in the working repo.
