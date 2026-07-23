@@ -425,7 +425,7 @@
   }
 </style>
 </head>
-<body data-palette="#E5309A,#7C3AED,#5CB85C,#F5A623,#3AA6E0,#C6F135">
+<body data-palette="#6C2D91,#8DC63F,#5CA82E,#F4A02C,#2E9BC9,#221F2E">
 <div id="root"></div>
 <script type="text/babel" data-presets="react">
 const {useState,useRef,useEffect} = React;
@@ -808,6 +808,16 @@ function ContentBriefs({onOpen}){
           </div>
         </div>
       ))}
+      <div className="section-eyebrow" style={{marginTop:26}}>🌱 Where this goes next — green shoots beyond this week</div>
+      <div className="wk-sub" style={{margin:'0 0 12px'}}>Ride what works AND plant these: forward bets that turn this week’s beats into a franchise — each a concrete next move, not a someday-idea.</div>
+      <div className="grid grid-2">{GREEN_SHOOTS.map((g,i)=>(
+        <div className="card" key={i}>
+          <div className="rail" style={{background:'var(--green)'}}></div>
+          <div className="brief-bottom" style={{marginBottom:8}}><span className="chip brand">{g.size}</span><span className="chip plat">{g.horizon}</span><span className="chip plat">{g.territory}</span></div>
+          <h3>{g.t}</h3>
+          <p className="detail">{g.move}</p>
+        </div>
+      ))}</div>
     </div>
   );
 }
@@ -924,18 +934,18 @@ function MilestoneMap(){
       <div className="mm-bands">{CAST.map((b,j)=>(<div key={j} className={"mm-band"+(i===j?" on":"")} onClick={()=>setI(j)}><div className="age" style={{fontSize:26}}>{b.emoji}</div><div className="lbl">{b.name}</div></div>))}</div>
       <div className="mm-detail">
         <div className="mm-flow">
-          <div className="mm-step"><div className="mstage">🎭 WHO THEY ARE</div><h4>{m.name} · {m.role}</h4><p>{m.trait}</p></div>
-          <div className="mm-step"><div className="mstage">💬 THEIR LINE</div><h4>The catchphrase</h4><p>{m.says}</p></div>
+          <div className="mm-step"><div className="mstage">🎬 THE FRANCHISE</div><h4>{m.name} · {m.role}</h4><p>{m.trait}</p></div>
+          <div className="mm-step"><div className="mstage">💬 THE LINE</div><h4>What it says on camera</h4><p>{m.says}</p></div>
           <div className="mm-step"><div className="mstage">🏷️ ANCHORED TO</div><h4>A real truth</h4><p>{m.truth}</p></div>
-          <div className="mm-step"><div className="mstage">🎬 A BIT TO SHOOT</div><h4>Put them in motion</h4><p>{m.bit}</p></div>
+          <div className="mm-step"><div className="mstage">🎥 SHOOT IT</div><h4>This week’s version</h4><p>{m.bit}</p></div>
         </div>
-        <div className="mm-cta">🎉 <span>Give each one a sharp personality + a group dynamic and you can generate content forever (the M&amp;M’s model). This is the single biggest asset no competitor in the category has.</span></div>
+        <div className="mm-cta">🎉 <span>Run these four bits on a repeatable cadence and you generate proof content forever — a system built on formats you already own. The single biggest thing no competitor in the category is doing.</span></div>
       </div>
-      <div className="section-eyebrow">Why the cast is the unlock</div>
+      <div className="section-eyebrow">Why the franchise system is the unlock</div>
       <div className="grid grid-3">
-        <div className="card"><div className="rail" style={{background:'var(--purple)'}}></div><h3>You own what others invent</h3><p className="detail">Duolingo, Nutter Butter and M&amp;M’s had to build a character, a world, and a cast from scratch. Yours are already drawn — they just need to talk.</p></div>
-        <div className="card"><div className="rail" style={{background:'var(--purple)'}}></div><h3>An ensemble never runs dry</h3><p className="detail">One personality each + a group dynamic = endless scenes without repeating. Three mascots is a feature, not a complication.</p></div>
-        <div className="card"><div className="rail" style={{background:'var(--purple)'}}></div><h3>Cheap to start</h3><p className="detail">Props, POV, and ‘mascot reacts’ cost almost nothing (the Scrub Daddy / Nutter Butter route). Rough beats polished — you just have to begin.</p></div>
+        <div className="card"><div className="rail" style={{background:'var(--purple)'}}></div><h3>You own what others invent</h3><p className="detail">Most brands have to invent a character or a gimmick from scratch. Your bits are real, provable formats you already run — The Color Test even went viral once. You own the proof; you just have to run it weekly.</p></div>
+        <div className="card"><div className="rail" style={{background:'var(--purple)'}}></div><h3>A format library never runs dry</h3><p className="detail">Four repeatable bits + a fresh vegetable or moment each week = endless posts without ever repeating. A system, not a weekly scramble.</p></div>
+        <div className="card"><div className="rail" style={{background:'var(--purple)'}}></div><h3>Cheap to start</h3><p className="detail">A knife, a cutting board, a phone. Cut-it-opens, color tests, and label-compares cost almost nothing — and rough beats polished. You just have to run them.</p></div>
       </div>
     </div>
   );
@@ -1122,7 +1132,7 @@ function WIPTab({kind}){
 
 function App(){
   const [nav,setNav]=useState("intel");const [memo,setMemo]=useState(true);const [brief,setBrief]=useState(null);const [diag,setDiag]=useState(false);const [studioSeed,setStudioSeed]=useState(null);const [intelFocus,setIntelFocus]=useState(null);
-  const NAV=[["intel","Intelligence Brief","📡"],["briefs","Content Briefs","📝"],["studio","Studio","🧠"],["cal","Calendar","📅","wip"],["perf","Performance","📊","wip"]];
+  const NAV=[["intel","Intelligence Brief","📡"],["briefs","Content Briefs","📝"],["map","The Actual Bits","🌈"],["studio","Studio","🧠"],["cal","Calendar","📅","wip"],["perf","Performance","📊","wip"]];
   const NAV_DESC={intel:"The trends we're watching + how to ride them",briefs:"Ready-to-shoot content ideas for your team",map:"The Actual Bits — your recurring proof franchises",studio:"Your always-on content strategist — ask it anything",how:"How the engine turns a signal into a brief",cal:"A rolling content calendar (coming soon)",perf:"Reach + follower results (coming soon)"};
   return (
     <>
@@ -1147,6 +1157,7 @@ function App(){
           {!memo&&nav==="intel"&&(<div className="ticker"><div className="ticker-track">{[...TICKER,...TICKER].map((t,i)=>(<span key={i}><span className="tdot" style={{background:{signal:'var(--brand-mid)',pulse:'var(--coral)',decision:'var(--accent)',win:'var(--green)',warn:'var(--warn)'}[t[0]]}}></span>{t[1]}</span>))}</div></div>)}
           {nav==="intel"&&<IntelBrief focus={intelFocus} onFocusDone={()=>setIntelFocus(null)} onDrop={(txt)=>{setStudioSeed(txt?{type:'signal',text:txt}:null);setNav("studio");}} onOpen={setBrief}/>}
           {nav==="briefs"&&<ContentBriefs onOpen={setBrief}/>}
+          {nav==="map"&&<MilestoneMap/>}
           {nav==="studio"&&<Studio seed={studioSeed} onClearSeed={()=>setStudioSeed(null)}/>}
           {nav==="how"&&<HowItWorks/>}
           {nav==="cal"&&<WIPTab kind="cal"/>}
