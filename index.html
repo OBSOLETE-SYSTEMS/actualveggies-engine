@@ -190,7 +190,9 @@
   .modal{background:var(--cream);border-radius:22px;max-width:680px;width:100%;box-shadow:var(--shadow-lg);position:relative;margin-bottom:40px;animation:rise .25s ease}
   @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
   .modal-hero{background:linear-gradient(120deg,var(--brand-deep),var(--brand));color:#fff;padding:24px 28px;border-radius:22px 22px 0 0;position:relative}
-  .x{position:absolute;top:16px;right:18px;background:rgba(255,255,255,.16);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:17px;cursor:pointer;line-height:1}
+  .x{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.2);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:23px;cursor:pointer;line-height:1;display:grid;place-items:center;z-index:30;transition:background .15s;padding:0}
+  .x:hover{background:rgba(255,255,255,.36)}
+  .x:active{transform:scale(.92)}
   .x:hover{background:rgba(255,255,255,.3)}
   .modal-body{padding:22px 28px 28px}
   .m-sec{margin-bottom:20px}
@@ -467,9 +469,9 @@ const CAST = [
 ];
 
 const WELCOME_HIGHLIGHTS = [
-  {t:"Fake meat is collapsing in real time — and your whole name is the counter-position", d:"Beyond Meat is literally dropping the word ‘Meat’ from its name (Mar 2026); its FY2025 revenue fell 15.6% with analysts flagging going-concern risk, and Impossible’s CEO exited in Jan. The mimic story is in freefall while ‘eat the actual vegetable’ is the winning side (you grew 125% in 2024 as the category fell ~10%). This is the week to say — funny, never mean — ‘we never pretended to be meat.’"},
-  {t:"The no-synthetic-dye moment is a parent flashpoint — and your color IS the vegetable", d:"The FDA is phasing out six petroleum-based dyes by end-2026, states are banning them, and ~40% of the industry is reformulating. Your dino nuggets get their green from broccoli and their orange from sweet potato + carrot — no Red 40. Nobody else can say that as cleanly. The Color Test is built for exactly this headline."},
-  {t:"National Junk Food Day (Jul 21) is the hero hijack — and Friday brings a two-generation culture drop",d:"Tuesday is National Junk Food Day: the perfect counter-program — veggie nuggets, fries + tots that scratch the junk-food itch but are actual food. Then Fri Jul 24 stacks Charli XCX + Shania Twain album drops (Gen-Z + millennial in one day) and WNBA All-Star Weekend runs Jul 23–25 in Chicago. A week full of on-ramps for a playful brand."},
+  {tag:"COMPETITIVE", t:"Fake meat is collapsing in real time", d:"Beyond Meat is literally dropping the word ‘Meat’ from its name (Mar 2026); its FY2025 revenue fell 15.6% with analysts flagging going-concern risk, and Impossible’s CEO exited in Jan. The mimic story is in freefall while ‘eat the actual vegetable’ is the winning side (you grew 125% in 2024 as the category fell ~10%). This is the week to say — funny, never mean — ‘we never pretended to be meat.’"},
+  {tag:"REGULATORY", t:"The synthetic-dye phase-out is a live parent flashpoint", d:"The FDA is phasing out six petroleum-based dyes by end-2026, states are banning them, and ~40% of the industry is reformulating. Your dino nuggets get their green from broccoli and their orange from sweet potato + carrot — no Red 40. Nobody else can say that as cleanly. The Color Test is built for exactly this headline."},
+  {tag:"CALENDAR", t:"Junk Food Day Tuesday + a two-generation culture weekend",d:"Tuesday is National Junk Food Day: the perfect counter-program — veggie nuggets, fries + tots that scratch the junk-food itch but are actual food. Then Fri Jul 24 stacks Charli XCX + Shania Twain album drops (Gen-Z + millennial in one day) and WNBA All-Star Weekend runs Jul 23–25 in Chicago. A week full of on-ramps for a playful brand."},
 ];
 const WELCOME_MOVES = [
   {t:"Plant the flag — ‘we never pretended to be meat’", d:"While Beyond literally drops ‘Meat’ from its name and the mimic thesis collapses, post the candid founder take: we’re not imitating meat, we’re actual vegetables. Rough, phone-shot, confident — never mean. It’s the funny anti-fake-meat position nobody in the whole-food aisle has claimed, and the moment is right now."},
@@ -638,17 +640,17 @@ function MondayMemo({onClose,onGo}){
           <button className="x" onClick={onClose}>×</button>
           <div style={{fontFamily:'JetBrains Mono',fontSize:11,letterSpacing:'.1em',opacity:.85}}>{WEEK}</div>
           <h1 style={{fontSize:27,margin:'6px 0 2px',fontWeight:900}}>The Monday Memo</h1>
-          <div style={{fontFamily:'Fraunces',fontStyle:'italic',fontSize:14,opacity:.92}}>your week at a glance — a first read to react to, not a finished plan</div>
+          <div style={{fontFamily:'Fraunces',fontStyle:'italic',fontSize:14,opacity:.92}}>your weekly TL;DR — the culture + competitive signals worth riding this week</div>
         </div>
         <div className="modal-body">
           <div className="m-sec">
-            <div className="m-sec-label">📖 The Read</div>
+            <div className="m-sec-label">📖 The TL;DR</div>
             <div style={{background:'var(--paper)',border:'1px solid var(--border)',borderLeft:'4px solid var(--brand)',borderRadius:12,padding:'16px 18px',fontFamily:'Fraunces',fontSize:16,lineHeight:1.55,fontStyle:'italic'}}>
-              "Every cultural wind this week is at your back and your name is the counter-position: fake meat is publicly collapsing (Beyond is dropping ‘Meat’ from its name), the FDA is phasing out the exact synthetic dyes you never used, and ‘fiber from real food’ is the conversation — while your feed is running product shots and retail tags. That’s the miss. The three moves below plant the funny anti-fake-meat flag, run The Color Test on the dye moment, and finally show the proof only you can show — this week, while the wind is blowing."
+              "This week’s TL;DR — three openings are lining up. Competitively, fake meat is having a very public bad week: Beyond is dropping ‘Meat’ from its name and the mimic segment keeps sliding. In the culture, the synthetic-dye phase-out is a live parent flashpoint and ‘fiber from real food’ is the conversation. And the calendar’s stacked — National Junk Food Day, a two-generation album drop, and WNBA All-Star Weekend. Different signals, one throughline: it’s a week to show up as the actual vegetable. Here’s what’s moving — and what’s worth riding."
             </div>
           </div>
-          <div className="m-sec"><div className="m-sec-label">📡 3 Signals This Week</div>
-            {WELCOME_HIGHLIGHTS.map((s,i)=>(<div key={i} style={{display:'flex',gap:12,padding:'11px 0',borderBottom:i<WELCOME_HIGHLIGHTS.length-1?'1px dashed var(--border)':'none'}}><div style={{fontFamily:'Archivo',fontWeight:900,color:'var(--brand)',fontSize:17,minWidth:18}}>{i+1}</div><div><div style={{fontWeight:800,fontSize:13.5,marginBottom:2}}>{s.t}</div><div style={{fontSize:12.5,color:'var(--ink-soft)',lineHeight:1.45}}>{s.d}</div></div></div>))}
+          <div className="m-sec"><div className="m-sec-label">📡 This Week’s Signals — culture + competitive</div>
+            {WELCOME_HIGHLIGHTS.map((s,i)=>(<div key={i} style={{display:'flex',gap:12,padding:'11px 0',borderBottom:i<WELCOME_HIGHLIGHTS.length-1?'1px dashed var(--border)':'none'}}><div style={{fontFamily:'Archivo',fontWeight:900,color:'var(--brand)',fontSize:17,minWidth:18}}>{i+1}</div><div><div style={{fontWeight:800,fontSize:13.5,marginBottom:2}}><span style={{fontFamily:'JetBrains Mono',fontSize:9,fontWeight:800,letterSpacing:'.06em',color:'var(--brand)',background:'var(--brand-light)',padding:'2px 6px',borderRadius:5,marginRight:7,verticalAlign:'middle'}}>{s.tag}</span>{s.t}</div><div style={{fontSize:12.5,color:'var(--ink-soft)',lineHeight:1.45}}>{s.d}</div></div></div>))}
           </div>
           <div className="m-sec"><div className="m-sec-label">🎯 Shoot These This Week</div>
             {WELCOME_MOVES.map((m,i)=>(<div key={i} style={{background:'var(--paper)',border:'1px solid var(--border)',borderRadius:12,padding:'12px 14px',marginBottom:8}}><div style={{fontWeight:800,fontSize:13.5,marginBottom:3}}>→ {m.t}</div><div style={{fontSize:12.5,color:'var(--ink-soft)',lineHeight:1.45}}>{m.d}</div></div>))}
